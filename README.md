@@ -1,35 +1,35 @@
 # meridian-bundesbank
 
-The Deutsche Bundesbank's Bund zero curve for
-[Open Meridian](https://open-meridian.com): an Open Meridian plugin that puts
-the Bundesbank's daily term structure of interest rates on listed Federal
+The Deutsche Bundesbank's Bund zero curve for [Open
+Meridian](https://open-meridian.com): an Open Meridian plugin that puts the
+Bundesbank's daily term structure of interest rates on listed Federal
 securities -- zero rates at 0.5 to 30 years -- into a deployment's lake. It
 reads the Bundesbank's SDMX web service and holds the `data` role, a data
-plugin. This is release 0.1.0, a draft for the product owner. How to set it
-up and use it is in [docs/](docs/README.md).
+plugin. This is release 0.1.0. How to set it up and use it is in
+[docs/](docs/README.md).
 
 It is built on the SDK it pins, `open-meridian==0.37.1` (contract 30).
 
 ## What it records
 
-- **`<instance>:bbk_curves`** (pushed as published, and pulled): each
-  trading day's zero rates on (theoretical) zero-coupon Federal securities,
-  estimated by the Svensson method, at residual maturities of 0.5 to 30
-  years in half years, each a `zero` at its tenor on one curve record, in
-  per cent as the Bundesbank writes them. The Bundesbank states "% p.a."
-  and no compounding in words; its published rates are Svensson's spot
-  rates at its own published parameters, so the plugin states them
-  continuously compounded, actual/365 (its statement). The last ten days
-  are read every hour; any earlier day when the lake wants it.
+- **`<instance>:bbk_curves`** (pushed as published, and pulled): each trading
+  day's zero rates on (theoretical) zero-coupon Federal securities, estimated
+  by the Svensson method, at residual maturities of 0.5 to 30 years in half
+  years, each a `zero` at its tenor on one curve record, in per cent as the
+  Bundesbank writes them. The Bundesbank states "% p.a." and no compounding in
+  words; its published rates are Svensson's spot rates at its own published
+  parameters, so the plugin states them continuously compounded, actual/365
+  (its statement). The last ten days are read every hour; any earlier day when
+  the lake wants it.
 - **The record:** the curve is asked of the deployment by its code at `bbk`
-  (`bbk:Term structure of interest rates on listed Federal securities`);
-  the platform seeds none yet, so it is reported missing, never minted, and
-  its rates wait.
-- **Not presented:** the Svensson parameters and forward rates (ruling 131:
-  derived later from the points); the monthly series (the daily ones carry
-  every day); the Bundesbank's real-time macroeconomic series (they wait for
-  the series slice). No published time is recorded: the Bundesbank states
-  none on a value.
+  (`bbk:Term structure of interest rates on listed Federal securities`); until
+  the deployment holds it, it is reported missing, never minted, and its rates
+  wait.
+- **Not presented:** the Svensson parameters and forward rates (derived later
+  from the points); the monthly series (the daily ones carry every day); the
+  Bundesbank's real-time macroeconomic series (they wait for the series
+  slice). No published time is recorded: the Bundesbank states none on a
+  value.
 
 ## Deploying it
 
