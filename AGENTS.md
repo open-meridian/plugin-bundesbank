@@ -2,7 +2,7 @@
 
 The Deutsche Bundesbank's Bund zero curve -- the term structure of interest
 rates on listed Federal securities -- as an Open Meridian data plugin, in
-Python on the open-meridian SDK (0.36.0, contract 30). Its one role is
+Python on the open-meridian SDK (0.38.0, contract 31). Its one role is
 `data`. It is the Bundesbank's data plugin in Tier 1 of the approved build
 order (the product owner, items 128, 131 and 140, 2026-11-19): the zero
 curve alone.
